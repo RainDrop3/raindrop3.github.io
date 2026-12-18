@@ -1,6 +1,6 @@
 ---
 title: "i-node와 open/read 처리 과정"
-date: "2026-12-2"
+date: "2026-12-18"
 category: "File Structure"
 tags:
   - FS
