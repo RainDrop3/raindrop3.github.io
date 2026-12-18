@@ -97,6 +97,9 @@ function parsePostFile(fullPath: string): PostDetail | null {
     return null;
   }
 
+  // 편집기 미리보기용 상대경로(../../../public/images/...)를 사이트 경로(/images/...)로 바꾼다.
+  const siteContent = content.replace(/\]\((?:\.\.\/)+public\//g, "](/");
+
   const slug = path.basename(fullPath).replace(/\.(md|mdx)$/i, "");
   const title = frontmatter.title ?? slug;
   const parsedDate = parseDate(frontmatter.date ?? "1970-01-01");
@@ -112,7 +115,7 @@ function parsePostFile(fullPath: string): PostDetail | null {
     categorySlug: toSlug(category),
     tags: frontmatter.tags ?? [],
     summary: frontmatter.summary ?? "",
-    content,
+    content: siteContent,
   };
 }
 
